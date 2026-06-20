@@ -1,102 +1,118 @@
-table{
-  width:100%;
-  border-collapse:collapse;
-  margin-top:20px;
+/* ESTILOS ESPECÍFICOS DE LA PÁGINA COLABORADORES */
+.header-inline-left {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 25px;
 }
 
-th,
-td{
-  border:1px solid #ddd;
-  padding:10px;
+.bold-text {
+    font-weight: 600;
+    color: #333;
 }
 
-th{
-  background:#0d6efd;
-  color:white;
+.acciones {
+    display: flex;
+    gap: 10px;
 }
 
-.acciones{
-  display:flex;
-  gap:10px;
-  justify-content:center;
+.btn-icon-edit, .btn-icon-delete {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: 0.2s;
 }
 
-.btn-icon{
-  border:none;
-  background:none;
-  cursor:pointer;
-  font-size:18px;
+.btn-icon-edit { color: #0049ce; }
+.btn-icon-edit:hover { background-color: #e3f2fd; }
+
+.btn-icon-delete { color: #f38a20; }
+.btn-icon-delete:hover { background-color: #fff3e0; }
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-style: italic;
 }
 
-.editar{
-  color:#0d6efd;
+/* NUEVO: Botón de activación para usuarios inactivos */
+.btn-icon-activate {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: 0.2s;
+    color: #2e7d32; /* Verde para re-activación */
+}
+.btn-icon-activate:hover {
+    background-color: #e8f5e9;
 }
 
-.editar:hover{
-  color:#084298;
+/* Contenedor del footer de la tabla */
+.table-footer-filters {
+    padding: 12px 20px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
 }
 
-.eliminar{
-  color:#dc3545;
+/* Scroll horizontal suave para los filtros de abajo */
+.scroll-filter-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 3px;
+    scrollbar-width: thin; /* Para Firefox */
 }
 
-.eliminar:hover{
-  color:#b02a37;
+/* Estilo para simular píldoras de navegación de pestañas */
+.filter-tab {
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    color: #555;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease-in-out;
 }
 
-/* MODAL */
-
-.modal-backdrop{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,.5);
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
+.filter-tab:hover {
+    background-color: #f1f3f5;
+    border-color: #b0b0b0;
 }
 
-.modal{
-  background:white;
-  padding:25px;
-  border-radius:10px;
-  width:400px;
-
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+/* Pestaña activa */
+.filter-tab.active {
+    background-color: #0049ce;
+    color: #ffffff;
+    border-color: #0049ce;
+    box-shadow: 0 2px 6px rgba(0, 73, 206, 0.2);
 }
 
-.modal input{
-  padding:8px;
-  border:1px solid #ccc;
-  border-radius:5px;
+/* Indicadores de bolitas internas */
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
 }
+.dot-active { background-color: #2e7d32; }
+.dot-inactive { background-color: #f38a20; }
 
-.modal-buttons{
-  display:flex;
-  justify-content:flex-end;
-  gap:10px;
-  margin-top:10px;
-}
-
-.btn-cancelar{
-  background:#6c757d;
-  color:white;
-  border:none;
-  padding:10px;
-  border-radius:5px;
-  cursor:pointer;
-}
-
-.btn-guardar{
-  background:#198754;
-  color:white;
-  border:none;
-  padding:10px;
-  border-radius:5px;
-  cursor:pointer;
-}
+/* Cambia color del dot cuando el padre está activo */
+.filter-tab.active .dot-active { background-color: #ffffff; }
+.filter-tab.active .dot-inactive { background-color: #ffffff; }

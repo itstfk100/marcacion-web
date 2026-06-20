@@ -5,6 +5,7 @@ export interface Usuario {
   clave: string;
   rol: string;
   idEmpleado: number;
+  estado?: boolean;
 }
 
 export interface RegistrarUsuarioDto {

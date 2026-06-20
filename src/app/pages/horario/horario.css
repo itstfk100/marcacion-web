@@ -1,119 +1,117 @@
-.horarios-container {
-  padding: 30px;
-  font-family: 'Segoe UI', Roboto, sans-serif;
-}
-
-.header-seccion {
+/* ESTILOS ESPECÍFICOS DE LA PÁGINA HORARIOS */
+.header-inline-left {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   margin-bottom: 25px;
-  border-bottom: 2px solid #dee2e6;
-  padding-bottom: 15px;
 }
 
-.btn-agregar {
-  background-color: #0d6efd;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
+.bold-text {
   font-weight: 600;
-  cursor: pointer;
+  color: #333;
+}
+
+.acciones {
   display: flex;
-  align-items: center;
   gap: 8px;
 }
 
-.tabla-horarios {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background-color: white;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  border: 1px solid #e0e0e0;
+.btn-icon-edit, .btn-icon-delete {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  transition: 0.2s;
 }
 
-.tabla-horarios th, .tabla-horarios td {
-  padding: 14px 18px;
-  text-align: left;
-  font-size: 14px;
+.btn-icon-edit { color: #0049ce; }
+.btn-icon-edit:hover { background-color: #e3f2fd; }
+
+.btn-icon-delete { color: #f38a20; }
+.btn-icon-delete:hover { background-color: #fff3e0; }
+
+.no-data {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 25px !important;
 }
 
-.tabla-horarios th {
-  background-color: #f1f3f5;
-  color: #495057;
-  font-weight: 600;
+/* NUEVO: Botón de reactivación de bloques horarios */
+.btn-icon-activate {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  transition: 0.2s;
+  color: #2e7d32; /* Tono verde */
+}
+.btn-icon-activate:hover {
+  background-color: #e8f5e9;
 }
 
-.tabla-horarios td {
-  border-bottom: 1px solid #eee;
-}
-
-.badge-tolerancia {
-  background-color: #fff3cd;
-  color: #856404;
-  padding: 4px 10px;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 12px;
-}
-
-/* Modales y Formularios */
-.modal-backdrop {
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(3px);
-  display: flex; justify-content: center; align-items: center;
-  z-index: 1050;
-}
-
-.modal {
-  background: white;
-  padding: 25px 30px;
-  border-radius: 10px;
-  width: 100%;
-  max-width: 460px;
+/* Área de pie de tabla para filtros */
+.table-footer-filters {
+  padding: 12px 20px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  justify-content: flex-start;
+  align-items: center;
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+/* Caja de desplazamiento horizontal para los botones */
+.scroll-filter-container {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 3px;
+  scrollbar-width: thin;
 }
 
-.modal label {
+/* Botones con estilo de pastilla/pestaña */
+.filter-tab {
+  background-color: #ffffff;
+  border: 1px solid #dcdcdc;
+  color: #555;
+  padding: 8px 16px;
+  border-radius: 20px;
   font-size: 13px;
-  font-weight: 600;
-  color: #495057;
-  margin-bottom: -4px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease-in-out;
 }
 
-.modal input {
-  padding: 10px;
-  border: 1px solid #ced4da;
-  border-radius: 6px;
-  font-size: 14px;
-  width: 100%;
-  box-sizing: border-box;
+.filter-tab:hover {
+  background-color: #f1f3f5;
+  border-color: #b0b0b0;
 }
 
-.modal-buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 15px;
-  border-top: 1px solid #eee;
-  padding-top: 15px;
+/* Estado Activo de la pestaña */
+.filter-tab.active {
+  background-color: #0049ce;
+  color: #ffffff;
+  border-color: #0049ce;
+  box-shadow: 0 2px 6px rgba(0, 73, 206, 0.2);
 }
 
-.btn-cancelar { background-color: #6c757d; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
-.btn-guardar { background-color: #198754; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
-.no-data { text-align: center; color: #6c757d; font-style: italic; padding: 25px !important; }
+/* Bolitas indicadoras de color internas */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-active { background-color: #2e7d32; }
+.dot-inactive { background-color: #f38a20; }
+
+.filter-tab.active .dot-active { background-color: #ffffff; }
+.filter-tab.active .dot-inactive { background-color: #ffffff; }

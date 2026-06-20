@@ -24,6 +24,9 @@ export class Usuarios implements OnInit {
   mostrarModalCrear = false;
   mostrarModalEditar = false;
 
+  // Control de filtro para la barra horizontal inferior
+  filtroActual: 'todos' | 'activos' | 'inactivos' = 'todos';
+
   nuevoUsuario: RegistrarUsuarioDto = {
     idEmpleado: 0,
     usuarioNombre: '',
@@ -48,17 +51,33 @@ export class Usuarios implements OnInit {
   cargarUsuarios(): void {
     this.usuarioService.getUsuarios().subscribe({
       next: (data) => {
-        this.listaUsuarios = [...data];
+        // Ordenar para mostrar los accesos activos primero
+        this.listaUsuarios = data.sort((a, b) => Number(b.estado) - Number(a.estado));
         this.cd.detectChanges();
       },
       error: (err) => console.error('Error al cargar usuarios:', err)
     });
   }
 
+  // Getter para filtrar los usuarios en la plantilla dinámicamente
+  get usuariosFiltrados(): Usuario[] {
+    if (this.filtroActual === 'activos') {
+      return this.listaUsuarios.filter(user => user.estado);
+    } else if (this.filtroActual === 'inactivos') {
+      return this.listaUsuarios.filter(user => !user.estado);
+    }
+    return this.listaUsuarios;
+  }
+
+  cambiarFiltro(nuevoFiltro: 'todos' | 'activos' | 'inactivos') {
+    this.filtroActual = nuevoFiltro;
+  }
+
   cargarEmpleados(): void {
     this.empleadoService.listar().subscribe({
       next: (data) => {
         this.listaEmpleados = data.filter(e => e.estado === true);
+        this.cd.detectChanges();
       },
       error: (err) => console.error('Error al cargar empleados:', err)
     });
@@ -99,14 +118,39 @@ export class Usuarios implements OnInit {
   }
 
   guardarCambioRol() {
-    alert('Rol actualizado con éxito (Asegúrate de tener el endpoint PUT en tu API C#)');
-    this.mostrarModalEditar = false;
-    this.cargarUsuarios();
+    this.usuarioService.editarUsuario(this.usuarioSeleccionado.idUsuario!, this.usuarioSeleccionado).subscribe({
+      next: () => {
+        alert('Usuario actualizado con éxito');
+        this.mostrarModalEditar = false;
+        this.cargarUsuarios();
+      },
+      error: () => alert('Error al actualizar usuario')
+    });
   }
 
   desactivarUsuario(idUsuario: number) {
     if (confirm('¿Está seguro de que desea desactivar el acceso al sistema para este usuario?')) {
-      alert('Acceso de usuario desactivado.');
+      this.usuarioService.eliminarUsuario(idUsuario).subscribe({
+        next: () => {
+          alert('Acceso de usuario desactivado.');
+          this.cargarUsuarios();
+        },
+        error: () => alert('Error al desactivar usuario')
+      });
+    }
+  }
+
+  // NUEVA FUNCIÓN: Permite reactivar un acceso desactivado
+  reactivarUsuario(user: Usuario) {
+    if (confirm(`¿Desea reactivar el acceso al sistema para el usuario ${user.usuarioNombre}?`)) {
+      const usuarioReactivado = { ...user, estado: true };
+      this.usuarioService.editarUsuario(user.idUsuario!, usuarioReactivado).subscribe({
+        next: () => {
+          alert('Acceso de usuario reactivado con éxito.');
+          this.cargarUsuarios();
+        },
+        error: () => alert('Error al reactivar usuario')
+      });
     }
   }
 

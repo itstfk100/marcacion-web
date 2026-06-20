@@ -6,6 +6,7 @@ export interface Horario {
   horaRefrigerio?: string;
   horaFinRefrigerio?: string;
   toleranciaMinutos: number;
+  estado?: boolean;
 }
 
 export interface Turno {
@@ -26,13 +27,14 @@ export interface Turno {
   horarioViernes?: Horario;
   horarioSabado?: Horario;
   horarioDomingo?: Horario;
+  estado?: boolean;
 }
 
 export interface Planificacion {
   idPlanificacion?: number;
   idEmpleado: number;
   idTurno: number;
-  fechaInicio: string; // Formato yyyy-MM-dd
+  fechaInicio: string;
   fechaFin: string;
   estado?: boolean;
 
