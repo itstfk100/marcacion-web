@@ -4,54 +4,57 @@
 </div>
 
 <div class="table-card-modern">
-  <table class="styled-table">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Apellidos y nombre</th>
-        <th>DNI</th>
-        <th>Celular</th>
-        <th>Correo</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (emp of empleadosFiltrados; track emp.idEmpleado) {
-        <tr [style.opacity]="emp.estado ? '1' : '0.6'">
-          <td>{{ emp.idEmpleado }}</td>
-          <td class="bold-text">{{ emp.apellidos }}, {{ emp.nombres }}</td>
-          <td>{{ emp.dni }}</td>
-          <td>{{ emp.telefono }}</td>
-          <td>{{ emp.correo }}</td>
-          <td>
-            <span class="status-pill" [class.active]="emp.estado" [class.inactive]="!emp.estado">
-              {{ emp.estado ? 'Activo' : 'Inactivo' }}
-            </span>
-          </td>
-          <td class="acciones">
-            <button class="btn-icon-edit" (click)="editar(emp)" title="Editar Datos">
-                <i class="bi bi-pencil-square"></i>
-            </button>
 
-            @if (emp.estado) {
-                <button class="btn-icon-delete" (click)="eliminar(emp.idEmpleado)" title="Inactivar Colaborador">
-                    <i class="bi bi-trash-fill"></i>
-                </button>
-            } @else {
-                <button class="btn-icon-activate" (click)="activar(emp)" title="Reactivar Colaborador">
-                    <i class="bi bi-person-check-fill"></i>
-                </button>
-            }
-          </td>
-        </tr>
-      } @empty {
+  <div class="table-responsive-container">
+    <table class="styled-table">
+      <thead>
         <tr>
-          <td colspan="7" class="no-data">No se encontraron colaboradores en esta sección.</td>
+          <th>ID</th>
+          <th>Apellidos y nombre</th>
+          <th>DNI</th>
+          <th>Celular</th>
+          <th>Correo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (emp of empleadosFiltrados; track emp.idEmpleado) {
+          <tr [style.opacity]="emp.estado ? '1' : '0.6'">
+            <td>{{ emp.idEmpleado }}</td>
+            <td class="bold-text">{{ emp.apellidos }}, {{ emp.nombres }}</td>
+            <td>{{ emp.dni }}</td>
+            <td>{{ emp.telefono }}</td>
+            <td>{{ emp.correo }}</td>
+            <td>
+              <span class="status-pill" [class.active]="emp.estado" [class.inactive]="!emp.estado">
+                {{ emp.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="acciones">
+              <button class="btn-icon-edit" (click)="editar(emp)" title="Editar Datos">
+                  <i class="bi bi-pencil-square"></i>
+              </button>
+
+              @if (emp.estado) {
+                  <button class="btn-icon-delete" (click)="eliminar(emp.idEmpleado)" title="Inactivar Colaborador">
+                      <i class="bi bi-trash-fill"></i>
+                  </button>
+              } @else {
+                  <button class="btn-icon-activate" (click)="activar(emp)" title="Reactivar Colaborador">
+                      <i class="bi bi-person-check-fill"></i>
+                  </button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="no-data">No se encontraron colaboradores en esta sección.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 
   <div class="table-footer-filters">
     <div class="scroll-filter-container">

@@ -85,7 +85,9 @@
             <div class="input-container">
                 <select [(ngModel)]="planSeleccionada.idEmpleado">
                   <option [value]="0">-- Elegir Empleado --</option>
-                  @for (e of listaEmpleados; track e.idEmpleado) { <option [value]="e.idEmpleado">{{e.nombres}} {{e.apellidos}}</option> }
+                  @for (e of empleadosDisponibles; track e.idEmpleado) {
+                    <option [value]="e.idEmpleado">{{e.nombres}} {{e.apellidos}}</option>
+                  }
                 </select>
                 <i class="bi bi-check-circle-fill validation-check"></i>
             </div>
@@ -96,7 +98,9 @@
             <div class="input-container">
                 <select [(ngModel)]="planSeleccionada.idTurno">
                   <option [value]="0">-- Elegir Turno --</option>
-                  @for (t of listaTurnos; track t.idTurno) { <option [value]="t.idTurno">{{t.nombreTurno}}</option> }
+                    @for (t of turnosDisponibles; track t.idTurno) {
+                      <option [value]="t.idTurno">{{t.nombreTurno}}</option>
+                    }
                 </select>
                 <i class="bi bi-check-circle-fill validation-check"></i>
             </div>

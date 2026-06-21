@@ -2,7 +2,7 @@ import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AsistenciaService } from '../../services/asistencia';
-import { Horario, Turno } from '../../models/asistencia'; // Importamos "Turno" directamente sin alias
+import { Horario, Turno } from '../../models/asistencia';
 
 @Component({
   selector: 'app-turnos',
@@ -17,10 +17,8 @@ export class Turnos implements OnInit {
 
   listaTurnos: Turno[] = [];
   listaHorarios: Horario[] = [];
-  mostrarModal = false;
-  modoEdicion = false;
 
-  // Control de filtro para la barra horizontal inferior
+  modoEdicion = false;
   filtroActual: 'todos' | 'activos' | 'inactivos' = 'todos';
 
   turnoSeleccionado: Turno = {
@@ -44,17 +42,20 @@ export class Turnos implements OnInit {
   cargarTurnos(): void {
     this.asistenciaService.getTurnos().subscribe({
       next: (data: Turno[]) => {
-        // Mapeamos forzando true por defecto si el campo viene ausente o nulo
         this.listaTurnos = data
           .map(t => ({ ...t, estado: t.estado !== false }))
           .sort((a, b) => Number(b.estado) - Number(a.estado));
+
+        // Por defecto seleccionamos el primer turno de la lista si hay datos
+        if (this.listaTurnos.length > 0 && !this.modoEdicion) {
+          this.seleccionarTurno(this.listaTurnos[0]);
+        }
         this.cd.detectChanges();
       },
       error: (err) => console.error('Error al cargar turnos:', err)
     });
   }
 
-  // Getter dinámico para filtrar los turnos en la tabla
   get turnosFiltrados(): Turno[] {
     if (this.filtroActual === 'activos') {
       return this.listaTurnos.filter(t => t.estado);
@@ -75,20 +76,14 @@ export class Turnos implements OnInit {
     });
   }
 
-  abrirModalCrear(): void {
-    this.resetFormulario();
-    this.modoEdicion = false;
-    this.mostrarModal = true;
-  }
-
-  editar(t: Turno): void {
+  seleccionarTurno(t: Turno): void {
     this.turnoSeleccionado = { ...t };
     this.modoEdicion = true;
-    this.mostrarModal = true;
   }
 
-  cerrarModal(): void {
-    this.mostrarModal = false;
+  abrirPanelCrear(): void {
+    this.resetFormulario();
+    this.modoEdicion = false;
   }
 
   guardar(): void {
@@ -113,8 +108,7 @@ export class Turnos implements OnInit {
     if (this.modoEdicion) {
       this.asistenciaService.editarTurno(payload.idTurno!, payload).subscribe({
         next: () => {
-          alert('Turno actualizado');
-          this.mostrarModal = false;
+          alert('Turno actualizado de manera exitosa');
           this.cargarTurnos();
         },
         error: (err) => alert('Error al editar')
@@ -122,8 +116,7 @@ export class Turnos implements OnInit {
     } else {
       this.asistenciaService.crearTurno(payload).subscribe({
         next: () => {
-          alert('Turno creado');
-          this.mostrarModal = false;
+          alert('Turno creado de manera exitosa');
           this.cargarTurnos();
         },
         error: (err) => alert('Error al crear')
@@ -135,7 +128,7 @@ export class Turnos implements OnInit {
     if (confirm('¿Desactivar este turno semanal?')) {
       this.asistenciaService.eliminarTurno(id).subscribe({
         next: () => {
-          alert('Turno inactivado con éxito.');
+          alert('Turno inactivado.');
           this.cargarTurnos();
         },
         error: (err) => alert('Error al desactivar')
@@ -143,13 +136,12 @@ export class Turnos implements OnInit {
     }
   }
 
-  // Permite reactivar un esquema de turno inactivo
   activarTurno(turno: Turno): void {
     if (confirm(`¿Desea reactivar el turno semanal "${turno.nombreTurno}"?`)) {
       const turnoReactivado = { ...turno, estado: true };
       this.asistenciaService.editarTurno(turno.idTurno!, turnoReactivado).subscribe({
         next: () => {
-          alert('Turno semanal reactivado con éxito.');
+          alert('Turno semanal reactivado.');
           this.cargarTurnos();
         },
         error: (err) => alert('Error al reactivar el turno')

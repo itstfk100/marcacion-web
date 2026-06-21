@@ -1,3 +1,4 @@
+/* --- CONFIGURACIONES GENERALES DE LA PÁGINA --- */
 .header-inline-left {
   display: flex;
   justify-content: flex-start;
@@ -5,7 +6,7 @@
   margin-bottom: 25px;
 }
 
-/* Tabla de Marcaciones */
+/* --- TABLA DE ASISTENCIAS --- */
 .styled-table .acciones {
   display: flex;
   gap: 8px;
@@ -36,4 +37,151 @@
   color: #999;
   font-style: italic;
   padding: 40px !important;
+}
+
+.clickable-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+}
+.clickable-row:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* --- MODALES: DISEÑO Y DIMENSIONES --- */
+.modal-content-solid {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Cabecera modal de detalles */
+.modal-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.modal-header-split h2 {
+  font-size: 24px;
+  color: #0049ce;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Contenedor estructural del modal */
+.modal-layout-split {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Fila de acciones superiores rápidas (Estilo Foto) */
+.modal-actions-side {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  border-bottom: 1px dashed #e2e8f0;
+  padding-bottom: 14px;
+}
+
+/* Grilla simétrica de doble columna */
+.modal-form-side, .modal-body-manual {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Elementos de ancho completo */
+.modal-form-side .full-width, .modal-body-manual .full-width {
+  grid-column: span 2;
+}
+
+/* Inputs, Selects y Labels estandarizados */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #334155;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.form-group input:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+}
+
+/* --- BOTONES CUADRADOS DE ACCIÓN RÁPIDA --- */
+.action-quick-btn {
+  border: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.photo-btn { background-color: #0049ce; color: #ffffff; }
+.photo-btn:hover { background-color: #003699; transform: translateY(-1px); }
+
+.map-btn { background-color: #0c4cb4; color: #ffffff; }
+.map-btn:hover { background-color: #083784; transform: translateY(-1px); }
+
+.edit-btn { background-color: #ffe082; color: #b78103; }
+.edit-btn:hover { background-color: #ffd54f; transform: translateY(-1px); }
+
+.edit-btn.active-mode {
+  background-color: #2e7d32;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.25);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.modal-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
 }

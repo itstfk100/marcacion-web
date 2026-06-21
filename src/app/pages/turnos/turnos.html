@@ -1,174 +1,181 @@
 <h2 class="page-title-blue">Gestión de Turnos Semanales</h2>
-<div class="header-inline-left">
-  <button class="btn-action-blue" (click)="abrirModalCrear()">+ Configurar Turno</button>
-</div>
 
-<div class="table-card-modern">
-  <table class="styled-table">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Nombre del Turno</th>
-        <th>Lun</th>
-        <th>Mar</th>
-        <th>Mie</th>
-        <th>Jue</th>
-        <th>Vie</th>
-        <th>Sab</th>
-        <th>Dom</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (turno of turnosFiltrados; track turno.idTurno) {
-        <tr [style.opacity]="turno.estado ? '1' : '0.6'">
-          <td>{{ turno.idTurno }}</td>
-          <td class="bold-text">{{ turno.nombreTurno }}</td>
-          <td><span class="day-cell">{{ turno.horarioLunes?.nombreHorario || 'Descanso' }}</span></td>
-          <td><span class="day-cell">{{ turno.horarioMartes?.nombreHorario || 'Descanso' }}</span></td>
-          <td><span class="day-cell">{{ turno.horarioMiercoles?.nombreHorario || 'Descanso' }}</span></td>
-          <td><span class="day-cell">{{ turno.horarioJueves?.nombreHorario || 'Descanso' }}</span></td>
-          <td><span class="day-cell">{{ turno.horarioViernes?.nombreHorario || 'Descanso' }}</span></td>
-          <td><span class="day-cell">{{ turno.horarioSabado?.nombreHorario || 'Descanso' }}</span></td>
-          <td><span class="day-cell">{{ turno.horarioDomingo?.nombreHorario || 'Descanso' }}</span></td>
-          <td>
-            <span class="status-pill" [class.active]="turno.estado" [class.inactive]="!turno.estado">
-              {{ turno.estado ? 'Activo' : 'Inactivo' }}
-            </span>
-          </td>
-          <td class="acciones">
-            <button class="btn-icon-edit" (click)="editar(turno)" title="Editar">
-                <i class="bi bi-pencil-square"></i>
-            </button>
+<div class="split-layout-container">
 
-            @if (turno.estado) {
-              <button class="btn-icon-delete" (click)="eliminar(turno.idTurno!)" title="Inactivar Turno">
-                  <i class="bi bi-trash-fill"></i>
-              </button>
-            } @else {
-              <button class="btn-icon-activate" (click)="activarTurno(turno)" title="Reactivar Turno">
-                  <i class="bi bi-arrow-counterclockwise"></i>
-              </button>
-            }
-          </td>
-        </tr>
-      } @empty {
-        <tr>
-          <td colspan="11" class="no-data">No se encontraron turnos en esta sección.</td>
-        </tr>
-      }
-    </tbody>
-  </table>
+  <div class="left-panel-table">
+    <div class="header-inline-left">
+      <button class="btn-action-blue" (click)="abrirPanelCrear()">+ Configurar Turno</button>
+    </div>
 
-  <div class="table-footer-filters">
-    <div class="scroll-filter-container">
-      <button class="filter-tab" [class.active]="filtroActual === 'todos'" (click)="cambiarFiltro('todos')">
-        Todos ({{ listaTurnos.length }})
-      </button>
-      <button class="filter-tab" [class.active]="filtroActual === 'activos'" (click)="cambiarFiltro('activos')">
-        <span class="dot dot-active"></span> Activos ({{ listaTurnos.filter(t => t.estado).length }})
-      </button>
-      <button class="filter-tab" [class.active]="filtroActual === 'inactivos'" (click)="cambiarFiltro('inactivos')">
-        <span class="dot dot-inactive"></span> Inactivos ({{ listaTurnos.filter(t => !t.estado).length }})
-      </button>
+    <div class="table-card-modern">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre del Turno</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (turno of turnosFiltrados; track turno.idTurno) {
+            <tr (click)="seleccionarTurno(turno)"
+                class="clickable-row"
+                [class.selected-row]="turnoSeleccionado.idTurno === turno.idTurno">
+              <td>{{ turno.idTurno }}</td>
+              <td class="bold-text">{{ turno.nombreTurno }}</td>
+              <td>
+                <span class="status-pill" [class.active]="turno.estado" [class.inactive]="!turno.estado">
+                  {{ turno.estado ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td class="acciones" (click)="$event.stopPropagation()">
+                @if (turno.estado) {
+                  <button class="btn-icon-delete" (click)="eliminar(turno.idTurno!)" title="Inactivar Turno">
+                    <i class="bi bi-trash-fill"></i>
+                  </button>
+                } @else {
+                  <button class="btn-icon-activate" (click)="activarTurno(turno)" title="Reactivar Turno">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="no-data">No se encontraron turnos.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="table-footer-filters">
+        <div class="scroll-filter-container">
+          <button class="filter-tab" [class.active]="filtroActual === 'todos'" (click)="cambiarFiltro('todos')">
+            Todos ({{ listaTurnos.length }})
+          </button>
+          <button class="filter-tab" [class.active]="filtroActual === 'activos'" (click)="cambiarFiltro('activos')">
+            <span class="dot dot-active"></span> Activos ({{ listaTurnos.filter(t => t.estado).length }})
+          </button>
+          <button class="filter-tab" [class.active]="filtroActual === 'inactivos'" (click)="cambiarFiltro('inactivos')">
+            <span class="dot dot-inactive"></span> Inactivos ({{ listaTurnos.filter(t => !t.estado).length }})
+          </button>
+        </div>
+      </div>
     </div>
   </div>
-</div>
 
-@if (mostrarModal) {
-<div class="modal-backdrop">
-  <div class="modal-content-solid" style="max-width: 800px;">
-    <div class="modal-header">
-        <h3>{{ modoEdicion ? 'Editar Esquema Semanal' : 'Nuevo Esquema Semanal' }}</h3>
-        <span class="close-btn" (click)="cerrarModal()">&times;</span>
-    </div>
-    <div class="modal-body">
+  <div class="right-panel-form">
+    <div class="detail-card-solid">
+      <div class="panel-header">
+        <h3>{{ modoEdicion ? 'Información del turno \'' + turnoSeleccionado.nombreTurno + '\'' : 'Nuevo Esquema Semanal' }}</h3>
+      </div>
+
+      <div class="panel-body">
+        <div class="toggle-group">
+          <label>Estado</label>
+          <div class="switch-container">
+            <input type="checkbox" id="estadoToggle" [(ngModel)]="turnoSeleccionado.estado" [disabled]="!modoEdicion && turnoSeleccionado.idTurno !== 0">
+            <label for="estadoToggle" class="switch-label">
+              <span class="switch-inner"></span>
+              <span class="switch-switch"></span>
+            </label>
+            <span class="toggle-text text-bold">{{ turnoSeleccionado.estado ? 'Activo' : 'Inactivo' }}</span>
+          </div>
+        </div>
+
         <div class="form-group full-width" [class.valid]="turnoSeleccionado.nombreTurno">
-            <label>Nombre del Turno:</label>
-            <div class="input-container">
-                <input type="text" [(ngModel)]="turnoSeleccionado.nombreTurno" placeholder="Ej: Oficina Central L-V">
-                <i class="bi bi-check-circle-fill validation-check"></i>
-            </div>
+          <label>Nombre del turno</label>
+          <div class="input-container">
+            <input type="text" [(ngModel)]="turnoSeleccionado.nombreTurno" placeholder="Ej: Oficina Central L-V">
+            <i class="bi bi-check-circle-fill validation-check"></i>
+          </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
-          <div class="form-group" [class.valid]="true">
-            <label>Lunes</label>
+        <div class="section-divider"></div>
+        <h4 class="sub-title"><i class="bi bi-calendar3"></i> Asignación de Horarios Diarios</h4>
+
+        <div class="days-vertical-list">
+
+          <div class="day-row-group">
+            <span class="day-label">Lunes</span>
             <div class="input-container">
-                <select [(ngModel)]="turnoSeleccionado.idHorarioLunes">
-                  <option [value]="null">Descanso</option>
-                  @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
-                </select>
-                <i class="bi bi-check-circle-fill validation-check"></i>
+              <select [(ngModel)]="turnoSeleccionado.idHorarioLunes">
+                <option [value]="null">Descanso</option>
+                @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
+              </select>
             </div>
           </div>
-          <div class="form-group" [class.valid]="true">
-            <label>Martes</label>
+
+          <div class="day-row-group">
+            <span class="day-label">Martes</span>
             <div class="input-container">
-                <select [(ngModel)]="turnoSeleccionado.idHorarioMartes">
-                  <option [value]="null">Descanso</option>
-                  @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
-                </select>
-                <i class="bi bi-check-circle-fill validation-check"></i>
+              <select [(ngModel)]="turnoSeleccionado.idHorarioMartes">
+                <option [value]="null">Descanso</option>
+                @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
+              </select>
             </div>
           </div>
-          <div class="form-group" [class.valid]="true">
-            <label>Miércoles</label>
+
+          <div class="day-row-group">
+            <span class="day-label">Miércoles</span>
             <div class="input-container">
-                <select [(ngModel)]="turnoSeleccionado.idHorarioMiercoles">
-                  <option [value]="null">Descanso</option>
-                  @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
-                </select>
-                <i class="bi bi-check-circle-fill validation-check"></i>
+              <select [(ngModel)]="turnoSeleccionado.idHorarioMiercoles">
+                <option [value]="null">Descanso</option>
+                @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
+              </select>
             </div>
           </div>
-          <div class="form-group" [class.valid]="true">
-            <label>Jueves</label>
+
+          <div class="day-row-group">
+            <span class="day-label">Jueves</span>
             <div class="input-container">
-                <select [(ngModel)]="turnoSeleccionado.idHorarioJueves">
-                  <option [value]="null">Descanso</option>
-                  @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
-                </select>
-                <i class="bi bi-check-circle-fill validation-check"></i>
+              <select [(ngModel)]="turnoSeleccionado.idHorarioJueves">
+                <option [value]="null">Descanso</option>
+                @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
+              </select>
             </div>
           </div>
-          <div class="form-group" [class.valid]="true">
-            <label>Viernes</label>
+
+          <div class="day-row-group">
+            <span class="day-label">Viernes</span>
             <div class="input-container">
-                <select [(ngModel)]="turnoSeleccionado.idHorarioViernes">
-                  <option [value]="null">Descanso</option>
-                  @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
-                </select>
-                <i class="bi bi-check-circle-fill validation-check"></i>
+              <select [(ngModel)]="turnoSeleccionado.idHorarioViernes">
+                <option [value]="null">Descanso</option>
+                @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
+              </select>
             </div>
           </div>
-          <div class="form-group" [class.valid]="true">
-            <label>Sábado</label>
+
+          <div class="day-row-group">
+            <span class="day-label">Sábado</span>
             <div class="input-container">
-                <select [(ngModel)]="turnoSeleccionado.idHorarioSabado">
-                  <option [value]="null">Descanso</option>
-                  @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
-                </select>
-                <i class="bi bi-check-circle-fill validation-check"></i>
+              <select [(ngModel)]="turnoSeleccionado.idHorarioSabado">
+                <option [value]="null">Descanso</option>
+                @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
+              </select>
             </div>
           </div>
-          <div class="form-group" [class.valid]="true">
-            <label>Domingo</label>
+
+          <div class="day-row-group">
+            <span class="day-label">Domingo</span>
             <div class="input-container">
-                <select [(ngModel)]="turnoSeleccionado.idHorarioDomingo">
-                  <option [value]="null">Descanso</option>
-                  @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
-                </select>
-                <i class="bi bi-check-circle-fill validation-check"></i>
+              <select [(ngModel)]="turnoSeleccionado.idHorarioDomingo">
+                <option [value]="null">Descanso</option>
+                @for (h of listaHorarios; track h.idHorario) { <option [value]="h.idHorario">{{h.nombreHorario}}</option> }
+              </select>
             </div>
           </div>
+
         </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn-secundario" (click)="cerrarModal()">Cancelar</button>
-      <button class="btn-primario" (click)="guardar()">Guardar Turno</button>
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn-primario" (click)="guardar()">
+          <i class="bi bi-check-circle"></i> Guardar Cambios
+        </button>
+      </div>
     </div>
   </div>
+
 </div>
-}

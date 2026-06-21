@@ -123,7 +123,38 @@ export class Marcacion implements OnInit {
   }
 
   activarEdicion() {
-    this.modoEdicion = true;
+    this.modoEdicion = !this.modoEdicion;
+  }
+
+  verEvidencia() {
+  if (this.marcacionSeleccionada.foto) {
+    const base64Image = `data:image/jpeg;base64,${this.marcacionSeleccionada.foto}`;
+    const nuevaPestana = window.open();
+    if (nuevaPestana) {
+      nuevaPestana.document.write(`
+        <html>
+          <head><title>Evidencia de Asistencia - Marcación #${this.marcacionSeleccionada.idMarcacion}</title></head>
+          <body style="margin:0; background-color: #1a1a1a; display: flex; justify-content: center; align-items: center; height: 100vh;">
+            <img src="${base64Image}" style="max-width: 90%; max-height: 90vh; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);" alt="Foto Asistencia"/>
+          </body>
+        </html>
+      `);
+      nuevaPestana.document.close();
+    }
+  } else {
+    alert('Este registro no cuenta con evidencia fotográfica en el servidor.');
+  }
+}
+
+  verUbicacion() {
+    const lat = this.marcacionSeleccionada.latitud;
+    const lng = this.marcacionSeleccionada.longitud;
+    if (lat && lng) {
+      // Redirige dinámicamente a Google Maps con las coordenadas reales registradas
+      window.open(`https://www.google.com/maps?q=${lat},${lng}`, '_blank');
+    } else {
+      alert('Esta marcación manual o de sistema no capturó coordenadas GPS.');
+    }
   }
 
   guardarCambiosMarcacion() {

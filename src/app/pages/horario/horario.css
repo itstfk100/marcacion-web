@@ -1,4 +1,4 @@
-/* ESTILOS ESPECÍFICOS DE LA PÁGINA HORARIOS */
+/* --- CONFIGURACIONES GENERALES --- */
 .header-inline-left {
   display: flex;
   justify-content: flex-start;
@@ -9,6 +9,7 @@
 .bold-text {
   font-weight: 600;
   color: #333;
+  white-space: nowrap;
 }
 
 .acciones {
@@ -16,7 +17,25 @@
   gap: 8px;
 }
 
-.btn-icon-edit, .btn-icon-delete {
+.text-success { color: #2e7d32; font-weight: 600; }
+.text-danger { color: #c62828; font-weight: 600; }
+
+/* --- CONTENEDOR RESPONSIVE CON SCROLL HORIZONTAL --- */
+.table-responsive-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Forzamos un ancho mínimo de visualización óptimo para la tabla */
+.styled-table {
+  width: 100%;
+  min-width: 950px; /* Asegura el scroll si el espacio es menor a todas las columnas */
+  border-collapse: collapse;
+}
+
+/* --- BOTONES DE ACCIÓN --- */
+.btn-icon-edit, .btn-icon-delete, .btn-icon-activate {
   background: none;
   border: none;
   font-size: 18px;
@@ -27,34 +46,21 @@
 }
 
 .btn-icon-edit { color: #0049ce; }
-.btn-icon-edit:hover { background-color: #e3f2fd; }
-
 .btn-icon-delete { color: #f38a20; }
+.btn-icon-activate { color: #2e7d32; }
+
+.btn-icon-edit:hover { background-color: #e3f2fd; }
 .btn-icon-delete:hover { background-color: #fff3e0; }
+.btn-icon-activate:hover { background-color: #e8f5e9; }
 
 .no-data {
   text-align: center;
   color: #999;
   font-style: italic;
-  padding: 25px !important;
+  padding: 45px !important;
 }
 
-/* NUEVO: Botón de reactivación de bloques horarios */
-.btn-icon-activate {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  padding: 5px;
-  border-radius: 4px;
-  transition: 0.2s;
-  color: #2e7d32; /* Tono verde */
-}
-.btn-icon-activate:hover {
-  background-color: #e8f5e9;
-}
-
-/* Área de pie de tabla para filtros */
+/* --- PIE DE PÁGINA Y FILTROS --- */
 .table-footer-filters {
   padding: 12px 20px;
   background-color: #f8f9fa;
@@ -64,7 +70,6 @@
   align-items: center;
 }
 
-/* Caja de desplazamiento horizontal para los botones */
 .scroll-filter-container {
   display: flex;
   gap: 10px;
@@ -74,7 +79,6 @@
   scrollbar-width: thin;
 }
 
-/* Botones con estilo de pastilla/pestaña */
 .filter-tab {
   background-color: #ffffff;
   border: 1px solid #dcdcdc;
@@ -95,7 +99,6 @@
   border-color: #b0b0b0;
 }
 
-/* Estado Activo de la pestaña */
 .filter-tab.active {
   background-color: #0049ce;
   color: #ffffff;
@@ -103,7 +106,6 @@
   box-shadow: 0 2px 6px rgba(0, 73, 206, 0.2);
 }
 
-/* Bolitas indicadoras de color internas */
 .dot {
   width: 8px;
   height: 8px;
@@ -115,3 +117,49 @@
 
 .filter-tab.active .dot-active { background-color: #ffffff; }
 .filter-tab.active .dot-inactive { background-color: #ffffff; }
+
+/* --- DISEÑO DE MODEL POPUP --- */
+.modal-body-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-body-grid .full-width {
+  grid-column: span 2;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.input-container input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #334155;
+  box-sizing: border-box;
+}
+
+.modal-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

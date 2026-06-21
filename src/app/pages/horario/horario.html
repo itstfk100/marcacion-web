@@ -4,62 +4,65 @@
 </div>
 
 <div class="table-card-modern">
-  <table class="styled-table">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Nombre Horario</th>
-        <th>Entrada</th>
-        <th>Salida</th>
-        <th>Inicio Ref.</th>
-        <th>Fin Ref.</th>
-        <th>Tolerancia</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (h of horariosFiltrados; track h.idHorario) {
-        <tr [style.opacity]="h.estado ? '1' : '0.6'">
-          <td>{{ h.idHorario }}</td>
-          <td class="bold-text">{{ h.nombreHorario }}</td>
-          <td>{{ h.horaEntrada }}</td>
-          <td>{{ h.horaSalida }}</td>
-          <td>{{ h.horaRefrigerio || '---' }}</td>
-          <td>{{ h.horaFinRefrigerio || '---' }}</td>
-          <td>
-            <span class="status-pill" [class.active]="h.estado" [class.inactive]="!h.estado">
-              {{ h.toleranciaMinutos }} min
-            </span>
-          </td>
-          <td>
-            <span class="status-pill" [class.active]="h.estado" [class.inactive]="!h.estado">
-              {{ h.estado ? 'Activo' : 'Inactivo' }}
-            </span>
-          </td>
-          <td class="acciones">
-            <button class="btn-icon-edit" (click)="editar(h)" title="Editar">
-                <i class="bi bi-pencil-square"></i>
-            </button>
 
-            @if (h.estado) {
-              <button class="btn-icon-delete" (click)="eliminar(h.idHorario!)" title="Inactivar Horario">
-                  <i class="bi bi-trash-fill"></i>
-              </button>
-            } @else {
-              <button class="btn-icon-activate" (click)="activarHorario(h)" title="Reactivar Horario">
-                  <i class="bi bi-arrow-counterclockwise"></i>
-              </button>
-            }
-          </td>
-        </tr>
-      } @empty {
+  <div class="table-responsive-container">
+    <table class="styled-table">
+      <thead>
         <tr>
-          <td colspan="9" class="no-data">No se encontraron horarios en esta sección.</td>
+          <th>ID</th>
+          <th>Nombre Horario</th>
+          <th>Entrada</th>
+          <th>Salida</th>
+          <th>Inicio Ref.</th>
+          <th>Fin Ref.</th>
+          <th>Tolerancia</th>
+          <th>Estado</th>
+          <th>Acciones</th>
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (h of horariosFiltrados; track h.idHorario) {
+          <tr [style.opacity]="h.estado ? '1' : '0.6'">
+            <td>{{ h.idHorario }}</td>
+            <td class="bold-text">{{ h.nombreHorario }}</td>
+            <td class="text-success">{{ h.horaEntrada }}</td>
+            <td class="text-danger">{{ h.horaSalida }}</td>
+            <td>{{ h.horaRefrigerio || '---' }}</td>
+            <td>{{ h.horaFinRefrigerio || '---' }}</td>
+            <td>
+              <span class="status-pill" [class.active]="h.estado" [class.inactive]="!h.estado">
+                {{ h.toleranciaMinutos }} min
+              </span>
+            </td>
+            <td>
+              <span class="status-pill" [class.active]="h.estado" [class.inactive]="!h.estado">
+                {{ h.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="acciones">
+              <button class="btn-icon-edit" (click)="editar(h)" title="Editar">
+                  <i class="bi bi-pencil-square"></i>
+              </button>
+
+              @if (h.estado) {
+                <button class="btn-icon-delete" (click)="eliminar(h.idHorario!)" title="Inactivar Horario">
+                    <i class="bi bi-trash-fill"></i>
+                </button>
+              } @else {
+                <button class="btn-icon-activate" (click)="activarHorario(h)" title="Reactivar Horario">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="9" class="no-data">No se encontraron horarios en esta sección.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 
   <div class="table-footer-filters">
     <div class="scroll-filter-container">
@@ -78,12 +81,12 @@
 
 @if (mostrarModal) {
 <div class="modal-backdrop">
-  <div class="modal-content-solid">
+  <div class="modal-content-solid" style="max-width: 550px;">
     <div class="modal-header">
         <h3>{{ modoEdicion ? 'Editar Horario' : 'Registrar Nuevo Horario' }}</h3>
         <span class="close-btn" (click)="cerrarModal()">&times;</span>
     </div>
-    <div class="modal-body">
+    <div class="modal-body-grid">
         <div class="form-group full-width" [class.valid]="horarioSeleccionado.nombreHorario">
             <label>Nombre del Horario:</label>
             <div class="input-container">
@@ -92,37 +95,29 @@
             </div>
         </div>
 
-        <div class="form-row">
-            <div class="form-group" [class.valid]="horarioSeleccionado.horaEntrada">
-                <label>Hora Entrada:</label>
-                <div class="input-container">
-                    <input type="time" [(ngModel)]="horarioSeleccionado.horaEntrada">
-                    <i class="bi bi-check-circle-fill validation-check"></i>
-                </div>
+        <div class="form-group" [class.valid]="horarioSeleccionado.horaEntrada">
+            <label>Hora Entrada:</label>
+            <div class="input-container">
+                <input type="time" [(ngModel)]="horarioSeleccionado.horaEntrada">
             </div>
-            <div class="form-group" [class.valid]="horarioSeleccionado.horaSalida">
-                <label>Hora Salida:</label>
-                <div class="input-container">
-                    <input type="time" [(ngModel)]="horarioSeleccionado.horaSalida">
-                    <i class="bi bi-check-circle-fill validation-check"></i>
-                </div>
+        </div>
+        <div class="form-group" [class.valid]="horarioSeleccionado.horaSalida">
+            <label>Hora Salida:</label>
+            <div class="input-container">
+                <input type="time" [(ngModel)]="horarioSeleccionado.horaSalida">
             </div>
         </div>
 
-        <div class="form-row">
-            <div class="form-group" [class.valid]="horarioSeleccionado.horaRefrigerio">
-                <label>Inicio Refrigerio:</label>
-                <div class="input-container">
-                    <input type="time" [(ngModel)]="horarioSeleccionado.horaRefrigerio">
-                    <i class="bi bi-check-circle-fill validation-check"></i>
-                </div>
+        <div class="form-group" [class.valid]="horarioSeleccionado.horaRefrigerio">
+            <label>Inicio Refrigerio:</label>
+            <div class="input-container">
+                <input type="time" [(ngModel)]="horarioSeleccionado.horaRefrigerio">
             </div>
-            <div class="form-group" [class.valid]="horarioSeleccionado.horaFinRefrigerio">
-                <label>Fin Refrigerio:</label>
-                <div class="input-container">
-                    <input type="time" [(ngModel)]="horarioSeleccionado.horaFinRefrigerio">
-                    <i class="bi bi-check-circle-fill validation-check"></i>
-                </div>
+        </div>
+        <div class="form-group" [class.valid]="horarioSeleccionado.horaFinRefrigerio">
+            <label>Fin Refrigerio:</label>
+            <div class="input-container">
+                <input type="time" [(ngModel)]="horarioSeleccionado.horaFinRefrigerio">
             </div>
         </div>
 

@@ -50,11 +50,11 @@ export class Planificaciones implements OnInit {
           .sort((a, b) => Number(b.estado) - Number(a.estado));
         this.cd.detectChanges();
       },
-      error: (err) => console.error(err)
+      error: (err) => console.error('Error al cargar planificaciones:', err)
     });
   }
 
-  // Getter dinámico para filtrar las asignaciones en la tabla
+  // Getter dinámico para filtrar las asignaciones en la tabla maestra
   get planificacionesFiltradas(): Planificacion[] {
     if (this.filtroActual === 'activos') {
       return this.listaPlanificaciones.filter(p => p.estado);
@@ -62,6 +62,27 @@ export class Planificaciones implements OnInit {
       return this.listaPlanificaciones.filter(p => !p.estado);
     }
     return this.listaPlanificaciones;
+  }
+
+  get empleadosDisponibles(): Empleado[] {
+    if (this.modoEdicion) {
+      return this.listaEmpleados;
+    }
+
+    // Si es un nuevo registro, ocultamos a los colaboradores que ya tienen planificaciones vigentes (estado === true)
+    return this.listaEmpleados.filter(emp => {
+      const tienePlanActivo = this.listaPlanificaciones.some(
+        p => p.idEmpleado === emp.idEmpleado && p.estado === true
+      );
+      return !tienePlanActivo;
+    });
+  }
+
+  get turnosDisponibles(): Turno[] {
+    if (this.modoEdicion) {
+      return this.listaTurnos;
+    }
+    return this.listaTurnos.filter(t => t.estado === true);
   }
 
   cambiarFiltro(nuevoFiltro: 'todos' | 'activos' | 'inactivos') {
@@ -80,7 +101,18 @@ export class Planificaciones implements OnInit {
   }
 
   editar(p: Planificacion): void {
-    this.planSeleccionada = { ...p };
+    // CORRECCIÓN DE FECHAS: Convierte formatos ISO de la base de datos (con marcas "T00:00:00") a cadenas reconocibles por inputs HTML5
+    const formatearFechaHtml5 = (fechaStr: string | undefined | null) => {
+      if (!fechaStr) return '';
+      return fechaStr.split('T')[0];
+    };
+
+    this.planSeleccionada = {
+      ...p,
+      fechaInicio: formatearFechaHtml5(p.fechaInicio),
+      fechaFin: formatearFechaHtml5(p.fechaFin)
+    };
+
     this.modoEdicion = true;
     this.mostrarModal = true;
   }
@@ -95,10 +127,23 @@ export class Planificaciones implements OnInit {
       return;
     }
 
+    // VALIDACIÓN EXTRALIMITADA: Doble capa de seguridad para evitar duplicados en creación
+    if (!this.modoEdicion) {
+      const yaTienePlanActivo = this.listaPlanificaciones.some(
+        p => p.idEmpleado === Number(this.planSeleccionada.idEmpleado) && p.estado === true
+      );
+
+      if (yaTienePlanActivo) {
+        const emp = this.listaEmpleados.find(e => e.idEmpleado === Number(this.planSeleccionada.idEmpleado));
+        alert(`El colaborador ${emp ? emp.nombres + ' ' + emp.apellidos : ''} ya cuenta con una planificación vigente activa.`);
+        return;
+      }
+    }
+
     if (this.modoEdicion) {
       this.asistenciaService.editarPlanificacion(this.planSeleccionada.idPlanificacion!, this.planSeleccionada).subscribe({
         next: () => {
-          alert('Planificación actualizada');
+          alert('Planificación actualizada con éxito');
           this.mostrarModal = false;
           this.cargarPlanificaciones();
         },
@@ -107,7 +152,7 @@ export class Planificaciones implements OnInit {
     } else {
       this.asistenciaService.crearPlanificacion(this.planSeleccionada).subscribe({
         next: () => {
-          alert('Planificación creada');
+          alert('Planificación creada con éxito');
           this.mostrarModal = false;
           this.cargarPlanificaciones();
         },
@@ -128,9 +173,19 @@ export class Planificaciones implements OnInit {
     }
   }
 
-  // NUEVA FUNCIÓN: Permite reactivar una asignación/planificación inactiva
   activarPlanificacion(plan: Planificacion): void {
     if (confirm(`¿Desea reactivar la asignación de turno para el colaborador?`)) {
+
+      // VALIDACIÓN AL RE-ACTIVAR: Evita levantar un registro viejo si el usuario ya tiene otro activo actualmente
+      const yaTienePlanActivo = this.listaPlanificaciones.some(
+        p => p.idEmpleado === plan.idEmpleado && p.estado === true && p.idPlanificacion !== plan.idPlanificacion
+      );
+
+      if (yaTienePlanActivo) {
+        alert('No se puede reactivar porque este colaborador ya tiene otra asignación vigente activa.');
+        return;
+      }
+
       const planReactivada: Planificacion = { ...plan, estado: true };
       this.asistenciaService.editarPlanificacion(plan.idPlanificacion!, planReactivada).subscribe({
         next: () => {
